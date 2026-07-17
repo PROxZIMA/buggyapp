@@ -11,12 +11,17 @@ namespace BuggyApp.Controllers
         [HttpGet]
         public IActionResult GetInvoice()
         {
-            List<Item> items = null;
-            if (items.Count == 0) // NullReferenceException
+            var items = new List<Item>
             {
-                return Ok(new { items });
+                new Item { name = "Widget A", price = 19.99 }
+            };
+
+            if (items.Count == 0)
+            {
+                return NotFound("No invoice found");
             }
-            return NotFound("No invoice found");
+
+            return Ok(new { items });
         }
 
         public class Item

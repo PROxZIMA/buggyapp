@@ -11,7 +11,7 @@ namespace BuggyApp.Controllers
         public IActionResult GetData()
         {
             string result = null;
-            if(result.Length > 0) // will throw NullReferenceException
+            if (result != null && result.Length > 0)
             {
                 return Ok(new { message = "Data fetched" });
             }
